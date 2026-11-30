@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#153B70,#6A5ACD);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: white;
+  width: 90%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 30px #0003;
+}
+
+h1 {
+  color: #153B70;
+}
+
+p {
+  color: #555;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #153B70;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #274e9b;
+}
+
+#result {
+  margin-top: 25px;
+  font-size: 18px;
+  color: #153B70;
+  font-weight: bold;
+  line-height: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎂 Age Calculator</h1>
+<p>अपनी जन्मतिथि डालकर उम्र जानें</p>
+
+<input type="date" id="dob">
+
+<button onclick="calculateAge()">
+Calculate Age
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function calculateAge() {
+
+  let dob = document.getElementById("dob").value;
+  let result = document.getElementById("result");
+
+  if (!dob) {
+    result.innerHTML = "कृपया जन्मतिथि चुनें!";
+    return;
+  }
+
+  let birth = new Date(dob + "T00:00:00");
+  let today = new Date();
+
+  if (birth > today) {
+    result.innerHTML = "भविष्य की तारीख मान्य नहीं है!";
+    return;
+  }
+
+  let years = today.getFullYear() - birth.getFullYear();
+  let months = today.getMonth() - birth.getMonth();
+  let days = today.getDate() - birth.getDate();
+
+  if (days < 0) {
+    months--;
+    days += new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      0
+    ).getDate();
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  result.innerHTML =
+    "आपकी उम्र है:<br>" +
+    years + " साल, " +
+    months + " महीने, " +
+    days + " दिन";
+}
+</script>
+
+</body>
+</html>
